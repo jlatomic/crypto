@@ -1,85 +1,130 @@
-# Cripto — Estudio de criptografía aplicada en Rust
+# Cripto — Applied Cryptography Study in Rust
 
 ![Rust](https://img.shields.io/badge/rust-stable-orange)
-![Tests](https://img.shields.io/badge/tests-100%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-105%20passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![CI](https://img.shields.io/badge/CI-GitHub%20Actions-lightgrey)
 
-Date..: 2026-12-22
+[🇪🇸 Español](README.es.md) · [🇬🇧 English](README.md)
 
-## Objetivos
-Quiero crear una serie de proyectos públicos sobre criptografía. Desde la criptografía básica a la avanzada.
+Date: 2026-12-22
 
-En el directorio docs de este proyecto se encuentra documentación de cripto
+## What this repository is
 
-> ⚠️ **Aviso:** todo el código tiene fines **exclusivamente educativos**.
-> Implementar primitivas criptográficas a mano casi siempre produce código
-> vulnerable (errores de especificación, canales laterales, aleatoriedad
-> débil). Para software real usa librerías auditadas (`ring`, `RustCrypto`, etc.).
+A **complete applied cryptography course** (13 topics) implemented from
+scratch in Rust as a workspace of crates. Each topic gets its own crate and
+every concept is demonstrated **in code and in tests**: we don't just claim
+an algorithm is broken — a test reproduces the attack.
 
-## Documentación
+> ⚠️ **Important notice**: all code here is **strictly educational**.
+> Homegrown crypto implementations are almost always vulnerable
+> (specification bugs, side channels, weak randomness). For real software
+> use audited libraries (`ring`, RustCrypto, …) and never roll your own
+> crypto in production.
 
-- `docs/` — material original del curso (Word y PowerPoint).
-- `docs/extraido/` — el mismo contenido convertido a Markdown
-  (regenerable con `python tools/extract_docs.py`).
+## Requirements and getting started
 
-## Temario y crates
+- **Rust stable** (1.70+): [rustup.rs](https://rustup.rs)
+- Python 3 (optional, only to regenerate `docs/extraido/` from the original
+  Word/PowerPoint course material with `python tools/extract_docs.py`)
 
-| Tema | Contenido | Crate |
-|------|-----------|-------|
-| 01 | Introducción, cifrados clásicos | `cripto-classic` ✅ |
-| 02 | Seguridad criptográfica (juegos IND-EAV/IND-CPA, perfect secrecy, OTP) | `cripto-core::security` ✅ |
-| 03 | Aleatoriedad criptográfica (PRGs didácticos) | `cripto-core::rng` ✅ |
-| 04 | PRFs y PRPs (Feistel64, Davies-Meyer, keystream) | `cripto-core::{prp,prf}` ✅ |
-| 05 | Cifrados de flujo (RC4, ChaCha20, vectores RFC 6229/8439) | `cripto-stream` ✅ |
-| 06 | Cifrados de bloque (AES FIPS 197, DES, modos ECB/CBC/CTR SP 800-38A) | `cripto-block` ✅ |
-| 07 | Funciones resumen (SHA-256, FIPS 180-4, extensión de longitud) | `cripto-hash` ✅ |
-| 08 | MACs (HMAC-SHA256, RFC 2104/4231, inmune a extensión de longitud) | `cripto-mac` ✅ |
-| 09 | Cifrado autenticado (Poly1305, ChaCha20-Poly1305, Encrypt-then-MAC) | `cripto-aead` ✅ |
-| 10 | Criptografía asimétrica (Diffie-Hellman, RSA textbook, Miller-Rabin) | `cripto-asym` ✅ |
-| 11 | Firmas digitales (RSA hash-then-sign FDH, DH autenticado vs MITM) | `cripto-sign` ✅ |
-| 12 | Protocolos (HKDF RFC 5869, mini-TLS con DH autenticado + AEAD) | `cripto-protocol` ✅ |
-| 13 | Post-cuántica (Lamport hash-based, firma híbrida, panorama NIST) | `cripto-pqc` ✅ |
+```bash
+git clone <this repo> && cd cripto
+cargo test                 # runs the 105 tests of the workspace
+cargo test -p cripto-aead  # tests for a single crate
+cargo run -p cripto-classic --example analisis -- cesar "text" 7   # CLI demo
+```
 
-## Estructura
+## Syllabus (13 topics → 13 crates)
+
+| Topic | Content | Crate | Status |
+|-------|---------|-------|--------|
+| 01 | Classic ciphers (Caesar, Vigenère) + frequency-analysis cryptanalysis | `cripto-classic` | ✅ |
+| 02 | Security: perfect secrecy, executable IND-EAV/IND-CPA games | `cripto-core::security` | ✅ |
+| 03 | Randomness: didactic PRGs and why they fail | `cripto-core::rng` | ✅ |
+| 04 | PRFs and PRPs: Feistel64, Davies-Meyer, keystream | `cripto-core::{prp,prf}` | ✅ |
+| 05 | Stream ciphers: RC4 (Mantin-Shamir bias), ChaCha20 (RFC 8439) | `cripto-stream` | ✅ |
+| 06 | Block ciphers: AES (FIPS 197), DES, ECB/CBC/CTR modes (SP 800-38A) | `cripto-block` | ✅ |
+| 07 | Hashes: SHA-256 (FIPS 180-4) + length-extension attack | `cripto-hash` | ✅ |
+| 08 | MACs: HMAC-SHA256 (RFC 2104/4231), immune to length extension | `cripto-mac` | ✅ |
+| 09 | AEAD: Poly1305, ChaCha20-Poly1305 (RFC 8439), Encrypt-then-MAC | `cripto-aead` | ✅ |
+| 10 | Asymmetric: modular arithmetic, Diffie-Hellman, RSA | `cripto-asym` | ✅ |
+| 11 | Digital signatures: RSA hash-then-sign (FDH), authenticated DH | `cripto-sign` | ✅ |
+| 12 | Protocols: HKDF (RFC 5869), mini-TLS with AEAD | `cripto-protocol` | ✅ |
+| 13 | Post-quantum: Lamport, hybrid signatures, NIST landscape | `cripto-pqc` + [docs/pqc.md](docs/pqc.md) | ✅ |
+
+**105 tests · 0 failures.** Test vectors are the official ones: FIPS 197
+(AES), FIPS 180-4 (SHA-256), NIST SP 800-38A (modes), RFC 2104+4231 (HMAC),
+RFC 5869 (HKDF), RFC 6229 (RC4), RFC 8439 (ChaCha20/Poly1305/AEAD).
+
+## Attacks as tests (what makes this repo unique)
+
+Every vulnerability from the course is **reproduced in a test**:
+
+| Attack | Where | What it shows |
+|---|---|---|
+| Caesar/Vigenère via chi² + IC | `cripto-classic::analysis` | "The indecipherable cipher" falls to statistics |
+| Mantin-Shamir RC4 bias | `cripto-stream::rc4` | The 2nd keystream byte is 0 with prob 2/256 |
+| ECB pattern leaking | `cripto-block::modes` | The "ECB penguin": equal blocks → equal CT |
+| CBC malleability | `cripto-block::modes` | Flip "100 EUR"→"900 EUR" without the key |
+| Length extension | `cripto-hash::sha256` | Forge H(secret‖data) without knowing the secret |
+| Breaking the OTP via key reuse | `cripto-core::security` | OTP is not IND-CPA under an LR oracle |
+| DH man-in-the-middle | `cripto-sign` / `cripto-protocol` | Fails once DH publics are signed |
+| Textbook RSA malleability | `cripto-asym::rsa` | E(m1)·E(m2) ≡ E(m1·m2) — why OAEP is essential |
+| Poly1305/Lamport key reuse | `cripto-pqc::lamport` | Why one-time keys are one-time |
+
+## Repository layout
 
 ```
-Cargo.toml          # workspace de crates
+Cargo.toml              # workspace: 11 topic crates
 crates/
-  cripto-core/      # seguridad (juegos IND), aleatoriedad, PRF/PRP, utilidades
-  cripto-classic/   # cifrados clásicos (César, Vigenère)
-  cripto-stream/    # cifrados de flujo (RC4 roto con su sesgo, ChaCha20 RFC 8439)
-  cripto-hash/      # SHA-256 (FIPS 180-4) y demo del ataque de extensión de longitud
-  cripto-mac/       # HMAC-SHA256 (RFC 2104/4231) y su resistencia a extensión de longitud
-  cripto-block/     # AES (FIPS 197), DES y modos ECB/CBC/CTR (SP 800-38A) con sus ataques didácticos
-  cripto-aead/      # Poly1305, ChaCha20-Poly1305 (RFC 8439) y Encrypt-then-MAC — el clímax simétrico
-  cripto-asym/      # aritmética modular, Diffie-Hellman (Zp*) y RSA didáctico
-  cripto-sign/      # RSA hash-then-sign (FDH) y DH autenticado que frustra el MITM
-  cripto-protocol/  # HKDF (RFC 5869) y mini-TLS: handshake + registros AEAD estilo TLS 1.3
-  cripto-pqc/       # firmas Lamport hash-based y firma híbrida RSA+Lamport (tema 13)
-
-Estado: **13/13 temas implementados · 100 tests en verde**. Ver también
-`docs/pqc.md` para el panorama post-cuántico completo.
-docs/               # material original y Markdown extraído
-tools/              # scripts auxiliares (extracción de documentación)
+  cripto-core/          # XOR, Cipher trait, security games, RNG, PRF/PRP
+  cripto-classic/       # Caesar, Vigenère + frequency analysis (+ CLI example)
+  cripto-stream/        # RC4, ChaCha20
+  cripto-block/         # AES, DES, operation modes
+  cripto-hash/          # SHA-256
+  cripto-mac/           # HMAC-SHA256
+  cripto-aead/          # Poly1305, ChaCha20-Poly1305, Encrypt-then-MAC
+  cripto-asym/          # modular arithmetic, Diffie-Hellman, RSA
+  cripto-sign/          # RSA-FDH signatures, authenticated DH
+  cripto-protocol/      # HKDF, mini-TLS (handshake + AEAD records)
+  cripto-pqc/           # Lamport, hybrid classic+PQC signature
+docs/                   # original course material + docs/pqc.md
+  extraido/             # the same material converted to Markdown
+tools/                  # helper scripts (extract_docs.py)
+.github/workflows/ci.yml
+LICENSE                 # MIT
 ```
 
-## Uso
+## How to study with this course
 
-```bash
-cargo test                  # tests de todo el workspace
-cargo test -p cripto-classic
-```
+1. **Recommended order**: follow the topic table in order — each crate
+   builds on the previous ones (the topic-04 PRF generates the topic-05
+   keystream; the topic-08 HMAC explains the design of 09; the topic-11
+   signatures authenticate the topic-12 DH; 12 uses all previous crates).
+2. **Read the doc-comments of every module**: they contain the theory,
+   security warnings and the RFC/FIPS references for each test vector.
+3. **Run and read the tests** (`cargo test -- --nocapture`): they are half
+   the lesson. Attack-reproducing tests document the full scenario.
+4. **Interactive exercise (topic 01)**: break Caesar and Vigenère on your
+   own texts with the CLI example (commands above).
+5. **Reference**: the original material is in `docs/` (Word/PowerPoint) and
+   as Markdown in `docs/extraido/`. The post-quantum landscape is in
+   [`docs/pqc.md`](docs/pqc.md).
 
-### Ejemplo CLI — criptoanálisis interactivo
+## Validation criteria
 
-Rompe César y Vigenère por análisis de frecuencias (tema 01):
+- Every algorithm is validated against **official test vectors** (see the
+  topic table).
+- Where no vector exists (attacks, games), the test **builds the evidence**:
+  measured advantage in the IND-CPA games, RC4's statistical bias, verified
+  forgeries.
+- Fine implementation details were taken from the canonical source
+  (e.g. Poly1305 from poly1305-donna): in cryptography, implementation
+  details are the specification.
 
-```bash
-cargo run -p cripto-classic --example analisis -- cesar "atacaraos al amanecer" 7
-cargo run -p cripto-classic --example analisis -- vigenere CLAVE "mensaje secreto del curso"
-```
+## CI and license
 
-También hay licencia MIT (`LICENSE`), CI con GitHub Actions
-(`.github/workflows/ci.yml`) y tests de criptoanálisis
-(`cripto-classic::analysis`).
+`.github/workflows/ci.yml` builds and runs the tests on every push/PR
+(clippy in informative mode). [MIT](LICENSE) license.
+
