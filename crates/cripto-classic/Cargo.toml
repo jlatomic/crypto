@@ -1,0 +1,8 @@
+[package]
+name = "cripto-classic"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Cifrados clásicos didácticos: César y Vigenère."
+
+[dependencies]

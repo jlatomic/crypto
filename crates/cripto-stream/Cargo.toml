@@ -1,0 +1,9 @@
+[package]
+name = "cripto-stream"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Cifrados de flujo (tema 05): RC4 y ChaCha20, validados con vectores RFC."
+
+[dependencies]
+cripto-core = { path = "../cripto-core" }

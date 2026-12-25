@@ -1,0 +1,8 @@
+[package]
+name = "cripto-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Utilidades comunes del curso de criptografía: bits, XOR, aleatoriedad y traits de cifrado."
+
+[dependencies]

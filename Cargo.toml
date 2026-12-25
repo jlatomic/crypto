@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/cripto-core",
+    "crates/cripto-classic",
+    "crates/cripto-stream",
+    "crates/cripto-hash",
+    "crates/cripto-mac",
+    "crates/cripto-block",
+    "crates/cripto-aead",
+    "crates/cripto-asym",
+    "crates/cripto-sign",
+    "crates/cripto-protocol",
+    "crates/cripto-pqc",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]

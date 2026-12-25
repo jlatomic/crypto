@@ -1,0 +1,14 @@
+[package]
+name = "cripto-protocol"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Protocolos (tema 12): HKDF (RFC 5869) y mini-TLS con DH autenticado + AEAD."
+
+[dependencies]
+cripto-hash = { path = "../cripto-hash" }
+cripto-mac = { path = "../cripto-mac" }
+cripto-aead = { path = "../cripto-aead" }
+cripto-asym = { path = "../cripto-asym" }
+cripto-sign = { path = "../cripto-sign" }
+cripto-stream = { path = "../cripto-stream" }

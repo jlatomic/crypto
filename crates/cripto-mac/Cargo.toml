@@ -1,0 +1,9 @@
+[package]
+name = "cripto-mac"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "MACs (tema 08): HMAC-SHA256 según RFC 2104/4231, inmune a extensión de longitud."
+
+[dependencies]
+cripto-hash = { path = "../cripto-hash" }

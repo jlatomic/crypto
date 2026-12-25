@@ -1,0 +1,8 @@
+[package]
+name = "cripto-block"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Cifrados de bloque (tema 06): AES (FIPS 197), DES y modos ECB/CBC/CTR (SP 800-38A)."
+
+[dependencies]

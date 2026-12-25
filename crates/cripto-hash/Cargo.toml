@@ -1,0 +1,8 @@
+[package]
+name = "cripto-hash"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Funciones resumen (tema 07): SHA-256 según FIPS 180-4 con vectores NIST."
+
+[dependencies]

@@ -1,0 +1,8 @@
+[package]
+name = "cripto-asym"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Criptografía asimétrica (tema 10): aritmética modular, Diffie-Hellman y RSA didáctico."
+
+[dependencies]

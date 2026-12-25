@@ -1,0 +1,11 @@
+[package]
+name = "cripto-aead"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Cifrado autenticado (tema 09): Poly1305, ChaCha20-Poly1305 (RFC 8439) y Encrypt-then-MAC."
+
+[dependencies]
+cripto-stream = { path = "../cripto-stream" }
+cripto-mac = { path = "../cripto-mac" }
+cripto-hash = { path = "../cripto-hash" }
